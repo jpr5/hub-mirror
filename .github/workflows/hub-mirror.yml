@@ -27,8 +27,8 @@ jobs:
       # 3. 运行 go 代码
       - name: Run code
         env:
-            ISSUE_BODY: ${{ github.event.issue.body }}
-        run: go run main.go --username=${{ secrets.DOCKER_USERNAME }} --password=${{ secrets.DOCKER_TOKEN }} --repository=${{ secrets.DOCKER_REPOSITORY }} --content='$ISSUE_BODY' --maxContent=11 --outputPath=output.md
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: go run main.go --username=${{ secrets.DOCKER_USERNAME }} --password=${{ secrets.DOCKER_TOKEN }} --repository=${{ secrets.DOCKER_REPOSITORY }} --content="$ISSUE_BODY" --maxContent=11 --outputPath=output.md
       # 4. 当成功输出 output.md 文件时，为 issues 添加评论
       - name: Add comment
         if: ${{ hashFiles('output.md') }}
